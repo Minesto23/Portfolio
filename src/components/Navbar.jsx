@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import '../styles/Navbar.css';
+import logoImg from '../assets/logo.png';
 
 const NAV_LINKS = [
     { name: 'Home', href: '#home' },
@@ -26,8 +27,9 @@ const Navbar = () => {
     return (
         <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
             <div className="container navbar-container">
-                <a href="#home" className="logo">
-                    Miguel<span>.</span>
+                <a href="#home" className="logo" aria-label="Miguel Morales Home">
+                    <img src={logoImg} alt="" className="logo-img" />
+                    <span>Miguel<span className="logo-dot">.</span></span>
                 </a>
 
                 <div className="nav-links">

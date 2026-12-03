@@ -1,9 +1,14 @@
 import '../styles/Footer.css';
+import logoImg from '../assets/logo.png';
 
 const Footer = () => {
     return (
         <footer className="footer">
             <div className="container footer-content">
+                <a href="#home" className="footer-brand" aria-label="Back to top">
+                    <img src={logoImg} alt="" className="footer-logo" />
+                    <span>Miguel Morales</span>
+                </a>
                 <div className="footer-links">
                     <a
                         href="https://github.com/Minesto23"
