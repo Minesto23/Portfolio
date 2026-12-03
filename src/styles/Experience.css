@@ -5,7 +5,7 @@
 
 .timeline {
     position: relative;
-    max-width: 800px;
+    max-width: 920px;
     margin: 0 auto;
     padding: 2rem 0;
 }
@@ -22,26 +22,25 @@
 }
 
 .timeline-item {
-    padding: 10px 40px;
+    padding: 12px 36px;
     position: relative;
     background-color: inherit;
     width: 50%;
     box-sizing: border-box;
     opacity: 0;
-    transition: all 0.8s ease-out;
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
 }
 
 .timeline-item.left {
     left: 0;
-    transform: translateX(-50px);
+    transform: translateX(-40px);
 }
 
 .timeline-item.right {
     left: 50%;
-    transform: translateX(50px);
+    transform: translateX(40px);
 }
 
-/* Animation triggered by visibly class on container */
 .timeline.visible .timeline-item {
     opacity: 1;
     transform: translateX(0);
@@ -50,76 +49,89 @@
 .timeline-item::after {
     content: '';
     position: absolute;
-    width: 20px;
-    height: 20px;
-    right: -10px;
+    width: 18px;
+    height: 18px;
+    right: -9px;
     background-color: var(--bg-dark-secondary);
     border: 4px solid var(--primary-color);
-    top: 20px;
+    top: 24px;
     border-radius: 50%;
     z-index: 1;
 }
 
 .timeline-item.right::after {
-    left: -10px;
+    left: -9px;
 }
 
 .timeline-content {
-    padding: 20px 30px;
+    padding: 1.5rem 1.75rem;
     background-color: var(--bg-dark-secondary);
     position: relative;
     border-radius: var(--radius-md);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .timeline-content:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: var(--primary-color);
     box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
 
-/* Ensure hover doesn't conflict with exit animation if we had one, but we only have entrance. 
-   Keeping hover transform. */
+.date {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 0.4rem;
+    display: inline-block;
+    letter-spacing: 0.03em;
+}
 
 .role {
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--text-primary);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
 }
 
 .company {
-    font-size: 1rem;
-    color: var(--primary-color);
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-}
-
-.date {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
+    font-size: 0.95rem;
+    color: #c4b5fd;
+    font-weight: 500;
     margin-bottom: 1rem;
-    display: block;
-    font-style: italic;
 }
 
-.description {
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.experience-bullet {
+    position: relative;
+    padding-left: 1rem;
     color: var(--text-secondary);
+    font-size: 0.94rem;
     line-height: 1.6;
+}
+
+.experience-bullet::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
 }
 
 @media (max-width: 768px) {
     .timeline::after {
-        left: 31px;
+        left: 24px;
     }
 
     .timeline-item {
         width: 100%;
-        padding-left: 70px;
-        padding-right: 25px;
-        transform: translateY(30px);
-        /* Vertical slide for mobile */
+        padding-left: 56px;
+        padding-right: 12px;
+        transform: translateY(24px);
     }
 
     .timeline-item.left,
@@ -127,12 +139,9 @@
         left: 0;
     }
 
-    .timeline-item::after {
-        left: 21px;
-    }
-
+    .timeline-item::after,
     .timeline-item.right::after {
-        left: 21px;
+        left: 15px;
     }
 
     .timeline.visible .timeline-item {

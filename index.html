@@ -2,12 +2,40 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <title>Portfolio V2</title>
+    <meta
+      name="description"
+      content="Miguel Morales — Software Engineer (B.Sc.) based in Potsdam, Germany. Building scalable backend systems, RESTful APIs, Go tooling, and containerized infrastructure."
+    />
+    <meta property="og:title" content="Miguel Morales | Software Engineer" />
+    <meta
+      property="og:description"
+      content="Software Engineer specializing in Python (Django/Flask), Go, PostgreSQL, Docker, and clean backend architecture."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://minestopro.netlify.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Miguel Morales | Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Backend & Systems Software Engineer in Potsdam, Germany — Python, Go, PostgreSQL, Docker."
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+    />
+    <title>Miguel Morales | Software Engineer</title>
   </head>
   <body>
+    <!-- Hidden form for Netlify build-time form detection -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

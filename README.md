@@ -1,63 +1,42 @@
-# Portfolio V2
+# Miguel Morales — Software Engineer Portfolio
 
-Welcome to my personal portfolio v2, a modern, responsive, and interactive showcase of my work and skills as a Full Stack Developer. Built with React and Vite, this project emphasizes performance, aesthetics, and smooth user experiences.
+Personal developer portfolio built with React and Vite, showcasing backend systems, Go tooling, full-stack experience, and academic research.
 
-## 🚀 Features
+**Live site:** [https://minestopro.netlify.app/](https://minestopro.netlify.app/)
 
--   **Modern Design**: Sleek dark theme with violet/cyan accents and glassmorphism elements.
--   **Interactive UI**: Smooth scroll-reveal animations and hover effects throughout the application.
--   **Hero Section**: Dynamic typing effect and pulsing visual elements.
--   **Experience Timeline**: Vertical timeline component to showcase professional history.
--   **Project Showcase**: Responsive grid layout for projects with staggered entrance animations.
--   **Functional Contact**: Integrated contact form that handles message composition via `mailto`.
--   **Responsive**: Fully optimized for desktop, tablet, and mobile devices.
+## Features
 
-## 🛠️ Tech Stack
+- **Recruiter-Focused Hero**: Clean portrait framing, concise backend/systems positioning, and instant CV download.
+- **Categorized Tech Stack & Education**: Structured breakdown of Languages, Backend & Frameworks, Databases, DevOps & Infrastructure, degrees, and spoken languages.
+- **Experience Timeline**: Scannable career highlights across DETIP and freelance full-stack engineering.
+- **Featured Projects**: Showcases PeerWire, Nook, Karasu, B.Sc. Thesis (CNN vs. Traditional ML), Nebula Sound AI, and Anime Codex.
+- **Netlify-Ready Contact Form**: Supports Netlify Forms out of the box with local `mailto:` fallback and one-click email copy.
 
--   **Frontend**: [React](https://react.dev/)
--   **Build Tool**: [Vite](https://vitejs.dev/)
--   **Styling**: Vanilla CSS (Variables, Flexbox/Grid, Animations)
--   **Icons**: [Devicon](https://devicon.dev/) for tech stack logos.
+## Tech Stack
 
-## 🔧 Installation & Setup
+- **Frontend**: [React](https://react.dev/)
+- **Build Tool**: [Vite](https://vitejs.dev/)
+- **Styling**: Vanilla CSS (CSS Variables, Grid/Flexbox, responsive animations)
+- **Icons**: [Devicon](https://devicon.dev/) + inline SVG
 
-1.  **Clone the repository**
-    ```bash
-    git clone https://github.com/Minesto23/Portfolio.git
-    cd Portfolio
-    ```
+## Local Development
 
-2.  **Install dependencies**
-    ```bash
-    npm install
-    ```
-
-3.  **Run the development server**
-    ```bash
-    npm run dev
-    ```
-
-4.  **Build for production**
-    ```bash
-    npm run build
-    ```
-
-## 📁 Project Structure
-
-```
-src/
-├── assets/         # Images and static assets
-├── components/     # Reusable UI components (Navbar, Footer)
-├── hooks/          # Custom React hooks (useIntersectionObserver)
-├── sections/       # Page sections (Home, About, Experience, Projects, Contact)
-├── styles/         # CSS files for global styles and individual components
-├── App.jsx         # Main application component
-└── main.jsx        # Entry point
+```bash
+git clone https://github.com/Minesto23/Portfolio.git
+cd Portfolio
+npm install
+npm run dev
 ```
 
-## 👤 Author
+To build for production:
 
-**Miguel Morales (Minesto)**
--   GitHub: [@Minesto23](https://github.com/Minesto23)
--   LinkedIn: [Miguel Morales](https://www.linkedin.com/in/miguel-morales-6a36511a5/)
--   Email: minestopro@gmail.com
+```bash
+npm run build
+```
+
+## Author
+
+**Miguel Morales** (`@Minesto23`)
+- GitHub: [@Minesto23](https://github.com/Minesto23)
+- LinkedIn: [Miguel Morales](https://www.linkedin.com/in/miguele-moralesm/)
+- Email: minesto23@gmail.com

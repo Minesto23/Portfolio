@@ -1,31 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
 
-const useIntersectionObserver = (options = {}) => {
+const useIntersectionObserver = ({ threshold = 0.1, rootMargin = '0px' } = {}) => {
     const elementRef = useRef(null);
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) {
-                setIsVisible(true);
-                // Optional: Stop observing once visible if we only want it to trigger once
-                if (elementRef.current) {
-                    observer.unobserve(elementRef.current);
-                }
-            }
-        }, { threshold: 0.1, ...options });
-
         const currentElement = elementRef.current;
-        if (currentElement) {
-            observer.observe(currentElement);
-        }
+        if (!currentElement) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.unobserve(currentElement);
+                }
+            },
+            { threshold, rootMargin }
+        );
+
+        observer.observe(currentElement);
 
         return () => {
-            if (currentElement) {
-                observer.unobserve(currentElement);
-            }
+            observer.unobserve(currentElement);
         };
-    }, [options]);
+    }, [threshold, rootMargin]);
 
     return [elementRef, isVisible];
 };

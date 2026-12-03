@@ -1,6 +1,14 @@
 import { useState, useEffect } from 'react';
 import '../styles/Navbar.css';
 
+const NAV_LINKS = [
+    { name: 'Home', href: '#home' },
+    { name: 'About', href: '#about' },
+    { name: 'Experience', href: '#experience' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Contact', href: '#contact' },
+];
+
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
@@ -9,43 +17,39 @@ const Navbar = () => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 50);
         };
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const toggleMenu = () => setIsOpen(!isOpen);
-
-    const navLinks = [
-        { name: 'Home', href: '#home' },
-        { name: 'About', href: '#about' },
-        { name: 'Projects', href: '#projects' },
-        { name: 'Contact', href: '#contact' },
-    ];
+    const toggleMenu = () => setIsOpen((prev) => !prev);
 
     return (
         <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
             <div className="container navbar-container">
                 <a href="#home" className="logo">
-                    Portfolio<span>.</span>
+                    Miguel<span>.</span>
                 </a>
 
-                {/* Desktop Menu */}
                 <div className="nav-links">
-                    {navLinks.map((link) => (
+                    {NAV_LINKS.map((link) => (
                         <a key={link.name} href={link.href} className="nav-link">
                             {link.name}
                         </a>
                     ))}
                 </div>
 
-                {/* Mobile Menu Button */}
-                <button className="mobile-menu-btn" onClick={toggleMenu} aria-label="Toggle menu">
+                <button
+                    type="button"
+                    className="mobile-menu-btn"
+                    onClick={toggleMenu}
+                    aria-label="Toggle menu"
+                    aria-expanded={isOpen}
+                >
                     {isOpen ? '✕' : '☰'}
                 </button>
 
-                {/* Mobile Menu Overlay */}
                 <div className={`mobile-nav ${isOpen ? 'open' : ''}`}>
-                    {navLinks.map((link) => (
+                    {NAV_LINKS.map((link) => (
                         <a
                             key={link.name}
                             href={link.href}

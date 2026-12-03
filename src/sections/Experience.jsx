@@ -1,38 +1,65 @@
 import '../styles/Experience.css';
 import useIntersectionObserver from '../hooks/useIntersectionObserver';
 
+const EXPERIENCES = [
+    {
+        id: 1,
+        role: 'Software Engineer',
+        company: 'DETIP · Remote, United States',
+        date: 'Nov 2024 – Present',
+        highlights: [
+            'Engineered high-performance Django REST APIs to streamline cross-system communication and manage complex laboratory report data.',
+            'Designed standardized endpoints and implemented robust authentication protocols to enforce secure access to critical resources.',
+            'Leveraged Docker Engine and PostgreSQL to optimize deployment workflows, enhance data retrieval efficiency, and ensure reliable system operations.',
+        ],
+    },
+    {
+        id: 2,
+        role: 'Software Engineer Intern',
+        company: 'DETIP · Remote, United States',
+        date: 'May 2024 – Nov 2024',
+        highlights: [
+            'Contributed to core backend API development, database query optimization, and containerized deployment pipelines prior to transitioning into a full-time engineering role.',
+        ],
+    },
+    {
+        id: 3,
+        role: 'Full-Stack Web Developer',
+        company: 'Self-Employed · San Cristóbal, Venezuela',
+        date: 'Jan 2020 – Jan 2022',
+        highlights: [
+            'Designed and delivered custom full-stack web applications using React, Django, and SQL, prioritizing responsive UI/UX (prototyped in Figma) and efficient data management.',
+            'Engineered real-time API integrations and multi-criteria filtering systems for restaurant discovery platforms.',
+            'Managed the end-to-end software development lifecycle, including containerized deployments using Docker and Git.',
+        ],
+    },
+];
+
 const Experience = () => {
     const [ref, isVisible] = useIntersectionObserver({ threshold: 0.1 });
-
-    const experiences = [
-        {
-            id: 1,
-            role: "Fullstack Developer",
-            company: "DeTip, United States",
-            date: "Aug 2023 - Current",
-            description: "Engineered high-performance Django REST APIs and responsible for implementing standardized endpoints and robust authentication protocols. Leveraged Docker and PostgreSQL to optimize deployment workflows."
-        },
-        {
-            id: 2,
-            role: "Web Developer",
-            company: "Self-Employed",
-            date: "Jan 2020 - Jan 2022",
-            description: "Designed and developed custom full-stack web solutions using React, Django, and SQL. Managed the entire development lifecycle—from UI/UX design in Figma to secure deployment using Docker and Git."
-        }
-    ];
 
     return (
         <section id="experience" className="section experience-section" ref={ref}>
             <div className="container">
                 <h2 className="section-title">Experience</h2>
                 <div className={`timeline ${isVisible ? 'visible' : ''}`}>
-                    {experiences.map((exp, index) => (
-                        <div key={exp.id} className={`timeline-item ${index % 2 === 0 ? 'left' : 'right'}`} style={{ transitionDelay: `${index * 200}ms` }}>
+                    {EXPERIENCES.map((exp, index) => (
+                        <div
+                            key={exp.id}
+                            className={`timeline-item ${index % 2 === 0 ? 'left' : 'right'}`}
+                            style={{ transitionDelay: `${index * 150}ms` }}
+                        >
                             <div className="timeline-content">
+                                <span className="date">{exp.date}</span>
                                 <h3 className="role">{exp.role}</h3>
                                 <h4 className="company">{exp.company}</h4>
-                                <span className="date">{exp.date}</span>
-                                <p className="description">{exp.description}</p>
+                                <ul className="experience-list">
+                                    {exp.highlights.map((item) => (
+                                        <li key={item} className="experience-bullet">
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
                         </div>
                     ))}
